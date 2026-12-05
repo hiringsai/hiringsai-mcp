@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.hiringsai/hiringsai",
+  "title": "Hiringsai \u2014 Free AI Tools",
+  "description": "Free AI tools across build, automate and computer suites: list and run tools, generate text with the platform model.",
+  "version": "0.1.0",
+  "websiteUrl": "https://hiringsai.com/",
+  "repository": {
+    "url": "https://github.com/hiringsai/hiringsai-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hiringsai.com/mcp"
+    }
+  ]
+}
