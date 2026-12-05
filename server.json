@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.hiringsai/hiringsai",
+  "name": "com.hiringsai.company/hiringsai",
   "title": "Hiringsai \u2014 Free AI Tools",
   "description": "Free AI tools across build, automate and computer suites.",
   "version": "0.1.0",

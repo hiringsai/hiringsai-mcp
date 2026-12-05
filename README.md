@@ -94,7 +94,7 @@ mcpServers:
 No environment variables, API keys, or accounts are required.
 
 ## Registry metadata
-`server.json` in this repo is the file for the Official MCP Registry as `io.github.hiringsai/hiringsai` v0.1.0.
+Published to the Official MCP Registry twice: as `io.github.hiringsai/hiringsai` v0.1.0 (GitHub-authenticated) and as `com.hiringsai.company/hiringsai` v0.1.0 (domain-authenticated via DNS proof at hiringsai.com). `server.json` in this repo is the domain-namespaced file.
 
 ## License
 MIT — see [LICENSE](LICENSE). This repository contains listing, documentation and install configuration for the hosted Hiringsai MCP server; the server itself is operated at hiringsai.com.
