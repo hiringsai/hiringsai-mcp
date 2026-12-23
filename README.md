@@ -9,6 +9,10 @@
 
 Hirings AI makes website tools available to MCP clients. The server does not open a browser or operate the website's interface. The `runs` label in `list_tools` and `get_tool` describes the website page. The `runnable` and `input_schema` fields describe whether and how an MCP client can run the tool on the server. The page link is provided as a reference, not as a substitute for a supported MCP result.
 
+## Full tool catalog
+
+Hirings AI exposes **139 website tools** through MCP. Use the [live website tool catalog](https://hiringsai.com/api/v1/tools) for all tool names and page links. Both public MCP URLs (`https://hiringsai.com/mcp` and `https://mcp.hiringsai.com`) return **143 entries** in `tools/list`: those same 139 website tools plus four helpers (`list_tools`, `get_tool`, `run_tool`, and `ai_complete`). The result examples below cover a subset of the catalog; they do not limit what an MCP client can call. For the current inventory and input schemas, call `tools/list`.
+
 ## What an MCP client gets back
 
 Use the MCP method `tools/list` for the current list of callable tools and their input schemas. Call a named tool with `tools/call` to get its result. The examples below cover the utilities previously described here as website tools. Depending on the tool, the server returns text, structured data, or content such as SVG, CSV, HTML, or calendar text inside the response, not a browser download. A result can contain warnings or validation details; check those before using generated files or commands. Do not assume every tool in the full catalog only reads data: some tools make external requests or store data.
