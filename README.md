@@ -1,49 +1,48 @@
-# Hiringsai MCP Server
+# Hirings AI MCP server
 
-<img src="assets/logo.png" alt="hiringsai.com" width="420">
+<img src="assets/logo.png" alt="Hirings AI" width="420">
 
-**Free AI tools across build, automate and computer suites — for agents and developers.**
-
-- **Live MCP endpoint:** `https://hiringsai.com/mcp` (Streamable HTTP, POST-only; GET returns 405 — no API key)
+- **Registry name:** [`com.hiringsai/hiringsai`](https://registry.modelcontextprotocol.io/v0.1/servers/com.hiringsai%2Fhiringsai/versions/latest)
+- **MCP endpoint:** `https://hiringsai.com/mcp` (Streamable HTTP; no Hirings AI account or API key required)
 - **Website:** https://hiringsai.com/ · **Support:** support@hiringsai.com
 - **Privacy:** https://hiringsai.com/privacy/ · **Terms:** https://hiringsai.com/terms/
 
-Hiringsai is the always-on agent platform: Agent (build + deploy), Automate (AI + connectors) and AIComputer (a real computer with AI). This MCP server exposes its free-tools catalog: list and inspect tools, generate text with the platform model, and run tools that have an API core.
+Hirings AI makes website tools available to MCP clients. The server does not open a browser or operate the website's interface. The `runs` label in `list_tools` and `get_tool` describes the website page. The `runnable` and `input_schema` fields describe whether and how an MCP client can run the tool on the server. The page link is provided as a reference, not as a substitute for a supported MCP result.
 
-**Not read-only:** `ai_complete` generates text with the Hiringsai platform model (Llama 3.1 8B, rate-limited) and `run_tool` executes a tool's API core. The other tools are read-only lookups and in-browser utilities.
+## What an MCP client gets back
 
-## Tools (28)
+Use the MCP method `tools/list` for the current list of callable tools and their input schemas. Call a named tool with `tools/call` to get its result. The examples below cover the utilities previously described here as website tools. Depending on the tool, the server returns text, structured data, or content such as SVG, CSV, HTML, or calendar text inside the response, not a browser download. A result can contain warnings or validation details; check those before using generated files or commands. Do not assume every tool in the full catalog only reads data: some tools make external requests or store data.
 
-| Tool | What it does |
+| Tool | What the client receives |
 |---|---|
-| `list_tools` | List the HiringsAI free tools with suite, availability and page URL. |
-| `get_tool` | Get one HiringsAI tool by slug. |
-| `ai_complete` | Generate text with the HiringsAI platform model (Llama 3.1 8B). |
-| `run_tool` | Run a HiringsAI tool that has an API core. |
-| `tool_database_schema_designer` | Free database schema designer: describe tables in plain text, get PostgreSQL, MySQL or SQLite CREATE TABLE SQL, foreign keys, indexes, an ER diagram and a data dictionary. |
-| `tool_regex_workshop` | Test regular expressions with live highlighting, capture groups and replace previews. |
-| `tool_json_data_studio` | Free JSON formatter, validator and repair tool: line and column errors, visible auto-repair, JSONPath-style query, tree and table views, sort and filter, schema and TypeScript inference, flatten and unflatten, CSV export. |
-| `tool_csv_to_chart` | Free CSV to chart maker: bar, stacked, line, area, scatter, pie and donut charts with several series, number and date detection, skipped-cell report, PNG and SVG export and a text description. |
-| `tool_git_commit_doctor` | Diagnose commit messages against Conventional Commits and good-message practice, with rewrites. |
-| `tool_env_config_checker` | Free .env file checker in your browser: parse and quoting problems, duplicate keys, live secret patterns, production risks, undefined ${VAR} references and a comparison with .env.example. |
-| `tool_dockerfile_builder` | Generate a production-grade Dockerfile for your stack: multi-stage, non-root, cached layers. |
-| `tool_sql_query_builder` | Build SELECT queries visually - tables, columns, joins, filters, ordering, limits - and copy clean SQL. |
-| `tool_slug_seo_checker` | Free URL slug maker and checker in your browser: slugs from titles in any language, findings from Google's URL structure guidance (hyphens, case, fragments, parameters, percent encoding) and a percent-encoded link. |
-| `tool_color_system_builder` | Build an accessible color system from one brand color: shades, contrast-checked pairs, and CSS variables to paste. |
-| `tool_email_template_builder` | Build professional email templates - outreach, follow-up, announcement, newsletter - with subject lines and preview text. |
-| `tool_changelog_page_maker` | Turn release notes into a clean, grouped changelog page you can preview and copy as a single HTML page. |
-| `tool_cron_schedule_builder` | Free cron expression builder and checker: plain-English explanation, field-by-field breakdown, next runs in any timezone with daylight saving, warnings for the day-of-month and day-of-week union rule, Quartz conversion, crontab line. |
-| `tool_file_renamer_batch` | Free batch file rename script maker in your browser: find and replace with regex, prefix, suffix, numbering, case, collision checks, a bash script with an undo script and a PowerShell script. |
-| `tool_data_dedupe_cleaner` | Free CSV and list deduplicator: choose match columns, ignore case, spaces, punctuation, accents or phone formatting, keep first, last or most complete row, merge empty cells, review near duplicates, see every removed line. |
-| `tool_currency_unit_converter` | Convert units instantly and currencies at rates you control. |
-| `tool_invoice_generator` | Free invoice generator in your browser: line items, discount, tax, exact whole-cent totals, print or save as PDF, copy as text and a CSV download. |
-| `tool_utm_link_builder` | Free UTM link builder in your browser: nine campaign parameters, bulk links, existing query parameters kept, exact encoding, required-field checks and a CSV download. |
-| `tool_http_request_builder` | Free HTTP request builder in your browser: methods, query parameters, headers, Bearer and Basic auth, JSON, form and raw bodies, with request checks and code for curl, fetch, Python requests and Node. |
-| `tool_json_diff_checker` | Free JSON diff checker: semantic compare with exact paths, type changes, array matching by id or ignoring order, ignore paths, number tolerance, JSON5-style comments, RFC 6902 JSON Patch export and a Markdown report. |
-| `tool_timezone_scheduler` | Free timezone meeting planner: add cities, set working hours per person, see start times that fit everyone, daylight-saving warnings for the exact date, copy the schedule or download an .ics file. |
-| `tool_survey_results_analyzer` | Paste survey responses (CSV) and get instant distributions: answer counts, percentages, numeric stats and free-text summaries. |
-| `tool_inventory_reorder_calc` | Paste stock levels and reorder points; get the exact reorder list with suggested quantities and days-of-stock-left. |
-| `tool_subscription_cost_auditor` | List your subscriptions and see the real monthly and annual burn, per-category totals, and the costliest items. |
+| `list_tools` | A JSON list of tools with each tool's identifier, category, page link, availability, and input schema when it can run on the server. |
+| `get_tool` | A JSON record for one tool with the same details, or an error if the identifier is unknown. |
+| `ai_complete` | Generated text from the platform model. The tool is rate-limited. |
+| `run_tool` | The selected tool's own result, or an error. Pass the tool's identifier and its inputs. |
+| `tool_database_schema_designer` | SQL table definitions, warnings or problems, a data dictionary, and an SVG relationship diagram. It does not create a database. |
+| `tool_regex_workshop` | Match count, positions and capture groups, replacement and split previews, and an explanation or warnings. |
+| `tool_json_data_studio` | JSON text and diagnostics, plus results as available for the input and operation, such as query results, CSV text, a JSON schema, and TypeScript definitions. |
+| `tool_csv_to_chart` | SVG markup for the chart, a plain-text description, the plotted data as CSV text, and column summaries and notes. This call does not return a PNG. |
+| `tool_git_commit_doctor` | A list of findings and suggested rewrites for the supplied commit messages. It does not create or change commits. |
+| `tool_env_config_checker` | A summary, findings, a text report, and example environment-file content. Use sample values, not real credentials. |
+| `tool_dockerfile_builder` | Dockerfile and `.dockerignore` text, with a summary and warnings. It does not build or run a container. |
+| `tool_sql_query_builder` | SQL text, an explanation, checks, and the tables recognized from the input. It does not run the query. |
+| `tool_slug_seo_checker` | A URL-friendly slug, checks for the supplied page details, and an encoded URL where applicable. |
+| `tool_color_system_builder` | A shade scale, contrast results, and code for the generated colors. |
+| `tool_email_template_builder` | Subject suggestions, preview text, the draft body, checks, and plain-text, HTML, and `.eml` content. It does not send email. |
+| `tool_changelog_page_maker` | Preview text, a summary of the entries, and HTML for the changelog page. It does not publish the page. |
+| `tool_cron_schedule_builder` | A plain-English schedule, a field breakdown, upcoming run times, timing notes, and a crontab line. It does not schedule a job. |
+| `tool_file_renamer_batch` | A rename preview, checks, Bash and PowerShell scripts, a Bash undo script, and a CSV mapping. It does not rename files. |
+| `tool_data_dedupe_cleaner` | The cleaned table or list, counts of kept and removed rows, warnings, a report, and removed rows. |
+| `tool_currency_unit_converter` | The conversion result, formula, and equivalent units. Bulk results or a currency result are included when applicable. Currency conversion uses a rate you supply. |
+| `tool_invoice_generator` | Invoice text, CSV text, totals, and any validation problems. It does not send an invoice or return a PDF. |
+| `tool_utm_link_builder` | A list of generated campaign links and any warnings or errors for each link. |
+| `tool_http_request_builder` | Example commands or code for curl, JavaScript, Node, and Python, plus warnings or errors. It does not send the request. |
+| `tool_json_diff_checker` | A change summary, exact changed paths, a line comparison, a Markdown report, and a JSON Patch where supported. |
+| `tool_timezone_scheduler` | Suggested meeting times, local times for each zone, clock-change notes, a summary, and iCalendar text for the selected time. It does not book a meeting. |
+| `tool_survey_results_analyzer` | A text and Markdown report, a CSV summary, and a Net Promoter Score result where applicable. |
+| `tool_inventory_reorder_calc` | Stock and reorder calculations, issues with input rows, and the order and stock-analysis tables as CSV text. It does not place orders. |
+| `tool_subscription_cost_auditor` | Costs by subscription and category, totals, flags and upcoming charges from the inputs, plus CSV and renewal-calendar text. It does not change subscriptions. |
 
 ## Connect
 
@@ -94,7 +93,7 @@ mcpServers:
 No environment variables, API keys, or accounts are required.
 
 ## Registry metadata
-Published to the Official MCP Registry twice: as `io.github.hiringsai/hiringsai` v0.1.0 (GitHub-authenticated) and as `com.hiringsai.company/hiringsai` v0.1.0 (domain-authenticated via DNS proof at hiringsai.com). `server.json` in this repo is the domain-namespaced file.
+`server.json` describes the canonical Official MCP Registry entry, `com.hiringsai/hiringsai`. The earlier `io.github.hiringsai/hiringsai` Registry record is deprecated as a duplicate and is not a second listing request.
 
 ## License
 MIT — see [LICENSE](LICENSE). This repository contains listing, documentation and install configuration for the hosted Hiringsai MCP server; the server itself is operated at hiringsai.com.
