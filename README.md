@@ -11,7 +11,7 @@ Hirings AI makes website tools available to MCP clients. The server does not ope
 
 ## Full tool catalog
 
-Hirings AI exposes **139 website tools** through MCP. Use the [live website tool catalog](https://hiringsai.com/api/v1/tools) for all tool names and page links. Both public MCP URLs (`https://hiringsai.com/mcp` and `https://mcp.hiringsai.com`) return **143 entries** in `tools/list`: those same 139 website tools plus four helpers (`list_tools`, `get_tool`, `run_tool`, and `ai_complete`). The result examples below cover a subset of the catalog; they do not limit what an MCP client can call. For the current inventory and input schemas, call `tools/list`.
+Hirings AI exposes **139 website tools** through MCP. Use the [live website tool catalog](https://hiringsai.com/api/v1/tools) for all tool names and page links. Both public MCP URLs (`https://hiringsai.com/mcp` and `https://mcp.hiringsai.com`) return **177 entries** in `tools/list`: those same 139 website tools, four helpers (`list_tools`, `get_tool`, `run_tool`, and `ai_complete`), 10 list/get tools for site content, and 24 `account_*` tools that need a free app key (start with `account_create_app`). The result examples below cover a subset of the catalog; they do not limit what an MCP client can call. For the current inventory and input schemas, call `tools/list`.
 
 ## What an MCP client gets back
 
